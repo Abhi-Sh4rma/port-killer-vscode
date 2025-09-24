@@ -1,0 +1,59 @@
+{
+  "name": "kill-port-vscode",
+  "displayName": "Port Killer Pro",
+  "description": "Kill processes running on specific ports with manual input or auto-detection from project files",
+  "version": "1.0.0",
+  "publisher": "abhi-sh4rma",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "port",
+    "kill",
+    "process",
+    "development",
+    "utility",
+    "terminal"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhi-sh4rma/port-killer-vscode.git"
+  },
+  "homepage": "https://github.com/abhi-sh4rma/port-killer-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/abhi-sh4rma/port-killer-vscode/issues"
+  },
+  "activationEvents": [
+    "onCommand:port-killer.killPort",
+    "onCommand:port-killer.autoDetect"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "port-killer.killPort",
+        "title": "Kill Port (Manual)"
+      },
+      {
+        "command": "port-killer.autoDetect",
+        "title": "Kill Port (Auto-detect)"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.5.2",
+    "@types/vscode": "^1.94.0",
+    "@vscode/test-electron": "^2.3.8",
+    "typescript": "^4.0.3"
+  }
+}
